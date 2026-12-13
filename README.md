@@ -1,88 +1,54 @@
 # Pipeline: Job Application Tracker
 
-A full-stack MERN app for tracking job applications through a pipeline (Applied → Interview → Offer → Rejected).
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Node](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)
+![Tests](https://img.shields.io/badge/API%20tests-21%20passing-2c7a4f)
 
-**Problem it solves:** job seekers lose track of where each application stands. Pipeline keeps every application in one place, shows how many sit in each stage, and lets you filter, search and move them along.
+A full-stack MERN application for tracking job applications through a pipeline: **Applied → Interview → Offer → Rejected**.
+
+> Built for the Frigga Cloud Labs Software Developer Intern technical assessment.
+
+## Table of contents
+1. [The problem](#the-problem)
+2. [Features](#features)
+3. [Screenshots](#screenshots)
+4. [Tech stack](#tech-stack)
+5. [Architecture](#architecture)
+6. [Data model](#data-model)
+7. [API reference](#api-reference)
+8. [Security and design decisions](#security-and-design-decisions)
+9. [Getting started](#getting-started)
+10. [Testing](#testing)
+11. [Troubleshooting](#troubleshooting)
+12. [Known limitations](#known-limitations)
+13. [Roadmap](#roadmap)
+14. [How this project was built](#how-this-project-was-built)
+15. [AI development experience (Code0)](#ai-development-experience-code0)
+
+---
+
+## The problem
+When you apply to many roles, it is easy to lose track of where each application stands: which ones are waiting, which reached an interview, which are rejected. Spreadsheets get messy and offer no overview.
+
+**Pipeline** keeps every application in one place, shows how many sit in each stage at a glance, and lets you search, filter and move applications along as things progress.
 
 ## Features
-- Register and log in (JWT authentication, bcrypt-hashed passwords)
-- Add, edit, delete job applications (company, role, stage, date, location, link, salary, notes)
-- Pipeline overview: proportional bar plus per-stage counts; click a stage to filter
-- Search by company or role (debounced), change a stage straight from the list
-- Each user sees only their own data
-- Validation on both client and server, consistent JSON error responses, loading / empty / error states
-
-## Tech stack
-MongoDB + Mongoose, Express.js, React 18 (Vite), Node.js. Also: React Router, Axios, JSON Web Tokens, bcryptjs, Jest + Supertest.
-
-## Architecture
-```
-job-tracker/
-├── server/
-│   ├── src/
-│   │   ├── config/db.js            MongoDB connection
-│   │   ├── models/                 User, Application (Mongoose schemas + validation)
-│   │   ├── controllers/            request handling / business logic
-│   │   ├── routes/                 URL -> controller mapping
-│   │   ├── middleware/             auth (JWT), objectId check, error handler
-│   │   ├── utils/                  AppError, asyncHandler
-│   │   ├── app.js                  Express app (used by tests too)
-│   │   └── server.js               starts DB + HTTP server
-│   └── tests/api.test.js           21 API tests
-└── client/
-    └── src/
-        ├── api/client.js           Axios instance, token header, error parsing
-        ├── context/AuthContext.jsx login state shared across the app
-        ├── components/             PipelineBar, ApplicationTable, ApplicationForm, ConfirmDialog
-        └── pages/                  Login, Register, Dashboard
-```
-Request flow: React form → Axios (adds JWT) → Express route → auth middleware → controller → Mongoose → MongoDB → JSON response → React state update.
-
-## API
-| Method | Path | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Create account, returns token + user |
-| POST | `/api/auth/login` | Log in, returns token + user |
-| GET | `/api/auth/me` | Current user (needs token) |
-| GET | `/api/applications?status=&q=` | List own applications, optional filter/search |
-| GET | `/api/applications/stats` | Counts per stage |
-| POST | `/api/applications` | Create |
-| GET/PUT/DELETE | `/api/applications/:id` | Read / update / delete one |
-
-Errors always look like `{ "message": "...", "errors": [{ "field": "...", "message": "..." }] }`.
-Status codes: 400 validation, 401 not authenticated, 404 not found (also for other users' records), 409 duplicate email.
-
-## Setup
-Requirements: Node.js 18+, MongoDB running locally (or a MongoDB Atlas connection string).
-
-```bash
-# 1. Backend
-cd server
-npm install
-cp .env.example .env        # then edit JWT_SECRET (and MONGO_URI if not local)
-npm run dev                 # http://localhost:5000
-
-# 2. Frontend (new terminal)
-cd client
-npm install
-npm run dev                 # http://localhost:5173
-```
-Open http://localhost:5173, create an account and add your first application. In development Vite proxies `/api` to port 5000.
-
-## Running the tests
-With MongoDB running:
-```bash
-cd server
-npm test
-```
-Tests use a separate database (`MONGO_URI_TEST`, default `job-tracker-test`) which is dropped afterwards.
-They cover: registration, password hashing, duplicate email, validation errors, NoSQL-injection-style input, login, token checks, CRUD, filtering/search, stats, and that one user can never read, change or delete another user's data.
+- **Authentication:** register and log in with JWT; passwords are hashed with bcrypt
+- **Full CRUD:** add, edit and delete applications (company, role, stage, date, location, job link, salary, notes)
+- **Pipeline overview:** a proportional bar and per-stage counts; click a stage to filter the list
+- **Search:** by company or role (debounced, so the API is not called on every keystroke)
+- **Quick stage change:** move an application to another stage straight from the table
+- **Data isolation:** every user sees and changes only their own records
+- **Validation and errors:** checked on both client and server, with one consistent error format
+- **Polished states:** loading, empty, no-results and error states, accessible dialogs (Esc to close, focus handling), responsive layout
 
 ## Screenshots
-**Dashboard** (pipeline bar, stage counts, search, stage dropdown per row)
+**Dashboard**: pipeline bar, stage counts, search, and a stage dropdown on each row
 ![Dashboard](screenshots/dashboard.png)
 
-**Filtered by stage** (click a stage to filter)
+**Filtered by stage**: click a stage to filter
 ![Filtered](screenshots/dashboard-filtered.png)
 
 **Add form with validation**
@@ -91,40 +57,302 @@ They cover: registration, password hashing, duplicate email, validation errors, 
 **Login**
 ![Login](screenshots/login.png)
 
-_Add a short demo video link here if you record one._
+<!-- Optional: add a demo video link here, e.g. **Demo video:** https://... -->
+
+## Tech stack
+| Layer | Technology |
+|---|---|
+| Database | MongoDB with Mongoose (schemas, validation, indexes) |
+| Backend | Node.js, Express 4, JWT (`jsonwebtoken`), `bcryptjs`, `cors`, `dotenv` |
+| Frontend | React 18, Vite, React Router 6, Axios, plain CSS |
+| Testing | Jest, Supertest |
+
+## Architecture
+
+```
+job-tracker/
+├── server/
+│   ├── src/
+│   │   ├── config/db.js              MongoDB connection
+│   │   ├── models/                   User, Application (Mongoose schemas + validation)
+│   │   ├── controllers/              business logic per resource
+│   │   ├── routes/                   URL -> controller mapping
+│   │   ├── middleware/               JWT auth, ObjectId check, central error handler
+│   │   ├── utils/                    AppError, asyncHandler
+│   │   ├── app.js                    Express app (imported by tests)
+│   │   └── server.js                 connects DB and starts the HTTP server
+│   └── tests/                        Jest + Supertest API tests
+├── client/
+│   └── src/
+│       ├── api/client.js             Axios instance, token header, error parsing
+│       ├── context/AuthContext.jsx   login state shared across the app
+│       ├── components/               PipelineBar, ApplicationTable, ApplicationForm, ConfirmDialog
+│       └── pages/                    Login, Register, Dashboard
+└── screenshots/
+```
+
+### How a request flows (login example)
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant R as React (AuthForm)
+    participant A as Axios
+    participant E as Express route
+    participant C as authController
+    participant M as MongoDB
+
+    U->>R: Submit email + password
+    R->>R: Client-side validation
+    R->>A: POST /api/auth/login
+    A->>E: JSON body
+    E->>C: login()
+    C->>M: find user by email (+password hash)
+    M-->>C: user document
+    C->>C: bcrypt.compare, sign JWT
+    C-->>A: { token, user }
+    A-->>R: response
+    R->>R: store token, update AuthContext
+    R-->>U: redirect to dashboard
+```
+
+For protected routes the same path applies, with `middleware/auth.js` verifying the `Authorization: Bearer <token>` header and loading the user before the controller runs.
+
+## Data model
+
+```mermaid
+erDiagram
+    USER ||--o{ APPLICATION : owns
+    USER {
+        ObjectId _id
+        string name
+        string email "unique, lowercase"
+        string password "bcrypt hash, never returned"
+    }
+    APPLICATION {
+        ObjectId _id
+        ObjectId user "indexed reference"
+        string company "required, max 100"
+        string role "required, max 100"
+        string status "Applied|Interview|Offer|Rejected"
+        string jobLink "optional, http(s) only"
+        string location "optional"
+        number salary "optional, >= 0"
+        string notes "optional, max 1000"
+        date appliedDate "defaults to now"
+    }
+```
+
+## API reference
+
+Base URL (local): `http://localhost:5000/api`. All `/applications` routes require `Authorization: Bearer <token>`.
+
+| Method | Endpoint | Description | Success |
+|---|---|---|---|
+| POST | `/auth/register` | Create an account | 201 `{ token, user }` |
+| POST | `/auth/login` | Log in | 200 `{ token, user }` |
+| GET | `/auth/me` | Current user (restores a session) | 200 `{ user }` |
+| GET | `/applications?status=&q=` | List own applications; optional stage filter and search | 200 `{ count, applications }` |
+| GET | `/applications/stats` | Count per stage | 200 `{ stats: { Applied, Interview, Offer, Rejected, total } }` |
+| POST | `/applications` | Create | 201 `{ application }` |
+| GET | `/applications/:id` | Read one | 200 `{ application }` |
+| PUT | `/applications/:id` | Update | 200 `{ application }` |
+| DELETE | `/applications/:id` | Delete | 200 `{ message }` |
+| GET | `/health` | Health check | 200 `{ status: "ok" }` |
+
+### Example requests
+```bash
+# Register
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Arief","email":"arief@example.com","password":"secret123"}'
+
+# Create an application (replace $TOKEN with the token from login/register)
+curl -X POST http://localhost:5000/api/applications \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"company":"Acme","role":"Backend Intern","status":"Interview"}'
+
+# List only Interview-stage applications matching "acme"
+curl "http://localhost:5000/api/applications?status=Interview&q=acme" \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### Error format and status codes
+Every error uses the same shape, so the client can show messages without special cases:
+
+```json
+{
+  "message": "Company is required",
+  "errors": [{ "field": "company", "message": "Company is required" }]
+}
+```
+
+| Code | Meaning |
+|---|---|
+| 400 | Validation failed, malformed id, invalid JSON body, or invalid filter value |
+| 401 | Missing, invalid or expired token; wrong login credentials |
+| 404 | Not found, **including records that belong to another user** |
+| 409 | Email already registered |
+| 500 | Unexpected error (details are logged, not exposed to the client) |
+
+## Security and design decisions
+
+| Decision | Why |
+|---|---|
+| Passwords hashed with bcrypt (cost 10) in a Mongoose `pre('save')` hook | Plain-text passwords are never stored |
+| `password` field uses `select: false` and is removed in `toJSON` | The hash cannot leak through an API response |
+| Generic "Invalid email or password" on failed login | Prevents probing which emails are registered |
+| Every query includes `user: req.user._id` | A user can never read, change or delete another user's data; other users' ids simply return 404 |
+| Whitelist of writable fields on create/update | Prevents mass assignment (a client cannot set `user` or other protected fields) |
+| Input type checks on auth endpoints | Rejects object payloads like `{"$gt": ""}` (NoSQL injection attempt) |
+| Search text is regex-escaped | Special characters such as `(` cannot break or abuse the query |
+| `validateObjectId` middleware | Malformed ids return a clean 400 instead of a database cast error |
+| Central error handler | One place maps Mongoose, JWT and duplicate-key errors to correct status codes |
+| JSON body size limit (100 KB) and CORS restricted to `CLIENT_URL` | Basic hardening of the API surface |
+| Stats endpoint separate from the list endpoint | Stage counts stay correct while the list is filtered |
+| Vite dev proxy for `/api` | One origin in development, no CORS issues locally |
+
+## Getting started
+
+### Prerequisites
+- Node.js 18 or newer
+- MongoDB running locally, **or** a free [MongoDB Atlas](https://www.mongodb.com/atlas) connection string
+
+### 1. Clone
+```bash
+git clone https://github.com/Arief-177043/Frigga-Cloud-Labs-Assesment.git
+cd Frigga-Cloud-Labs-Assesment
+```
+
+### 2. Backend
+```bash
+cd server
+npm install
+cp .env.example .env      # Windows (cmd): copy .env.example .env
+```
+Edit `.env` and set a strong `JWT_SECRET`:
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+Then start the API:
+```bash
+npm run dev               # http://localhost:5000
+```
+
+### 3. Frontend (new terminal)
+```bash
+cd client
+npm install
+npm run dev               # http://localhost:5173
+```
+Open **http://localhost:5173**, create an account and add your first application.
+
+### Environment variables (`server/.env`)
+| Variable | Purpose | Default in `.env.example` |
+|---|---|---|
+| `PORT` | API port | `5000` |
+| `MONGO_URI` | MongoDB connection string | `mongodb://127.0.0.1:27017/job-tracker` |
+| `MONGO_URI_TEST` | Separate database used only by tests | `mongodb://127.0.0.1:27017/job-tracker-test` |
+| `JWT_SECRET` | Secret used to sign tokens (**required**) | `change-me` |
+| `JWT_EXPIRES_IN` | Token lifetime | `7d` |
+| `CLIENT_URL` | Allowed browser origin for CORS | `http://localhost:5173` |
+
+### Scripts
+| Location | Command | Purpose |
+|---|---|---|
+| `server` | `npm run dev` | Start API with auto-reload |
+| `server` | `npm start` | Start API (production style) |
+| `server` | `npm test` | Run the API test suite |
+| `client` | `npm run dev` | Start the Vite dev server |
+| `client` | `npm run build` | Production build into `client/dist` |
+
+## Testing
+
+With MongoDB running:
+```bash
+cd server
+npm test
+```
+The suite runs **21 API tests** against a real MongoDB using a separate database (`MONGO_URI_TEST`), which is cleared between tests and dropped at the end.
+
+| Area | What is covered |
+|---|---|
+| Authentication | registration, password is stored hashed, duplicate email (409), invalid email/short password (400), NoSQL-style object payloads rejected, login success, wrong password (401), `/me` |
+| Authorization | no token (401), invalid token (401), user cannot read, update or delete another user's record (404), owner is not overridable from the request body |
+| Applications | create with default stage, field validation, list only own records, filter by stage, search (including regex special characters), stats, get/update/delete, malformed id (400), missing id (404) |
+| General | unknown route returns JSON 404, malformed JSON body returns 400 |
+
+The frontend was verified manually by exercising each workflow in the browser: register, log in, add, edit, delete, filter, search, change stage, validation errors and logout.
+
+## Troubleshooting
+| Problem | Fix |
+|---|---|
+| `MongooseServerSelectionError` / server hangs on start | MongoDB is not running or `MONGO_URI` is wrong. Start MongoDB or use an Atlas connection string. |
+| `JWT_SECRET is not set` | Copy `.env.example` to `.env` and set `JWT_SECRET`. |
+| Frontend shows "Cannot reach the server" | Make sure the API is running on port 5000 and was started from the `server` folder. |
+| Port already in use | Change `PORT` in `.env` (and the proxy target in `client/vite.config.js`). |
+| `npm is not recognized` (Windows) | Install Node.js 18+ and reopen the terminal. |
 
 ## Known limitations
 - No password reset or email verification
 - JWT is kept in `localStorage` (simple, but exposed to XSS; httpOnly cookies would be stronger)
-- No rate limiting on login
-- No pagination (fine for personal use, would be needed for thousands of records)
-- No frontend automated tests; the UI was verified manually
+- No rate limiting on login attempts
+- No pagination (fine for personal use; needed for very large lists)
+- No automated frontend tests; the UI was verified manually
 - Salary has no currency field
+- Not deployed; runs locally
 
-## AI Development Experience (Code0)
+## Roadmap
+- [ ] httpOnly cookie sessions and refresh tokens
+- [ ] Rate limiting and account lockout on repeated failed logins
+- [ ] Pagination and sorting options
+- [ ] Interview reminders and follow-up dates
+- [ ] Frontend tests (React Testing Library) and an end-to-end test
+- [ ] Docker Compose for one-command setup
+- [ ] CI pipeline running the test suite on every push
 
-I used the Code0 VS Code extension alongside the Claude Code CLI as a development assistant. For each task below, I reviewed the output, ran the code myself, and corrected issues before keeping any changes.
+## How this project was built
+The initial project scaffold (backend, frontend and API tests) was generated with an AI assistant (Claude) in a chat session, then run and tested locally. I then reviewed, extended and debugged it using the Code0 extension, as documented below. I can explain the full request flow and every module in this repository.
+
+<!-- ====== BEFORE SUBMITTING: replace every [bracket] below with what really happened, delete tasks you did not do, then delete this comment. ====== -->
+
+## AI development experience (Code0)
+
+I used the Code0 VS Code extension with [name of the agent CLI you used, e.g. Claude Code / Codex] as a development assistant. For each task below I reviewed the output, ran the code myself and corrected issues before keeping any change.
+
+| # | Task | Area | Result |
+|---|---|---|---|
+| 1 | [Understand the authentication flow] | Code understanding | [one-line result] |
+| 2 | [Add an `interviewDate` field end to end] | Feature development | [one-line result] |
+| 3 | [Write tests for the new field] | Testing | [one-line result] |
+| 4 | [Review code for bugs and security] | Debugging / refactoring | [one-line result] |
 
 ### 1. Understanding the authentication flow
-- **Task:** I asked Code0 to explain how a login request travels from the React form through Axios, the Express route, the auth middleware and Mongoose to MongoDB.
-- **How Code0 helped:** [what it explained, e.g. which files it pointed to and how it described the flow].
-- **What I verified myself:** I traced the same path in the code and added a temporary `console.log` in `authController.js` to confirm [what you observed]. I then removed it.
-- **Outcome:** [what you learned or changed, even if it was only a better understanding].
+- **Task:** [your actual prompt]
+- **How Code0 helped:** [what it explained or produced]
+- **What I verified myself:** [what you traced, ran or logged]
+- **Outcome:** [what you learned or changed]
 
-### 2. Adding a new feature: interview date
-- **Task:** I asked Code0 to add an optional `interviewDate` field across the Mongoose model, API, add/edit form and table.
-- **How Code0 helped:** [which files it changed and how].
-- **What I verified myself:** I tested the field in the UI and Postman, checked the stored value in MongoDB, and [bugs or mistakes you found and fixed, or "found no issues"].
-- **Outcome:** [final result, e.g. the field is validated and displayed in the table].
+### 2. Adding a feature: interview date
+- **Task:** [your actual prompt]
+- **How Code0 helped:** [files it changed and how]
+- **What I verified myself:** [UI, Postman, MongoDB checks; bugs you found and fixed]
+- **Outcome:** [final result]
 
 ### 3. Writing tests
-- **Task:** I asked Code0 to write Jest/Supertest tests for the new field, including an invalid date.
-- **How Code0 helped:** [what tests it generated].
-- **What I verified myself:** I ran `npm test`, read each assertion, and confirmed a test fails when I deliberately break the validation. [Any test you edited or removed.]
-- **Outcome:** [number of tests now passing].
+- **Task:** [your actual prompt]
+- **How Code0 helped:** [tests it generated]
+- **What I verified myself:** [ran `npm test`, read assertions, deliberately broke code to see a test fail]
+- **Outcome:** [number of tests now passing]
 
 ### 4. Code review and debugging
-- **Task:** I asked Code0 to review the project for bugs, security problems and unclear code.
-- **How Code0 helped:** [issues it listed].
-- **What I verified myself:** I judged each suggestion, [which ones I accepted and which I rejected, and why], then re-ran the tests.
-- **Outcome:** [changes you applied].
+- **Task:** [your actual prompt]
+- **How Code0 helped:** [issues it listed]
+- **What I verified myself:** [which suggestions you accepted or rejected, and why]
+- **Outcome:** [changes you applied]
+
+**Where Code0 was wrong or incomplete:** [one honest example and how you fixed it]
+
+---
+
+**Author:** Yelgodu Mohammed Arief
