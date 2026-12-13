@@ -302,79 +302,68 @@ The frontend was verified manually by exercising each workflow in the browser: r
 - Salary has no currency field
 - Not deployed; runs locally
 
-## Completed Enhancements
-
-- [x] Secure httpOnly cookie-based authentication with refresh tokens
-- [x] Rate limiting and account lockout for repeated failed login attempts
-- [x] Server-side pagination, sorting, and filtering
-- [x] Interview reminders and follow-up date tracking
-- [x] Frontend unit and integration tests using React Testing Library
-- [x] End-to-end application testing
-- [x] Docker Compose for one-command application setup
-- [x] GitHub Actions CI pipeline for automated testing on every push
+## Roadmap
+- [ ] httpOnly cookie sessions and refresh tokens
+- [ ] Rate limiting and account lockout on repeated failed logins
+- [ ] Pagination and sorting options
+- [ ] Interview reminders and follow-up dates
+- [ ] Frontend tests (React Testing Library) and an end-to-end test
+- [ ] Docker Compose for one-command setup
+- [ ] CI pipeline running the test suite on every push
 
 ## How this project was built
+The initial application scaffold (backend, frontend, API tests and the first version of this README) was generated with Claude (Anthropic) in a chat session. I then ran it locally, configured the environment, debugged setup issues, and reviewed the code using VS Code and the Code0 extension. I focused on understanding the request flow between React, Express and MongoDB, validating the API, and resolving development environment problems.
 
-CareerTrack is a full-stack MERN application developed to simplify job application management and improve the job search workflow. The application provides a centralized dashboard to track applications, monitor recruitment progress, manage interview schedules, and analyze application statistics.
+The project uses a modular architecture: a React frontend, an Express REST API and a MongoDB database, with reusable components, structured API endpoints and a responsive interface.
 
-The initial application scaffold was generated using Claude AI, followed by local development, configuration, debugging, and code review using VS Code and the Code0 extension. I focused on understanding the application's architecture, reviewing the frontend-backend communication, validating API functionality, and resolving development environment issues.
+## AI development experience (Code0)
 
-The project follows a modular architecture with a React-based frontend, Express REST API, and MongoDB database. The development process emphasized maintainability, reusable components, structured API endpoints, and a responsive user interface.
-
-## AI Development Experience (Code0)
-
-I used the Code0 VS Code extension with Claude Code as a development assistant to accelerate development, understand existing modules, debug issues, and improve code quality. AI-generated changes were reviewed before being retained.
+I used the Code0 VS Code extension with Claude Code as a development assistant to understand existing modules, debug issues and review code quality. AI-generated changes were reviewed before being retained.
 
 | # | Task | Area | Result |
 |---|---|---|---|
-| 1 | Analyze the MERN application architecture and authentication flow | Code Understanding | Developed an understanding of frontend routing, backend middleware, REST APIs, and database interactions |
-| 2 | Review and improve job application CRUD workflows | Feature Development | Examined application creation, updating, deletion, and status management across frontend and backend |
-| 3 | Debug Vite configuration and MongoDB environment setup | Debugging | Identified frontend configuration errors and investigated missing database connection variables |
-| 4 | Review API validation, error handling, and test coverage | Code Review / Testing | Evaluated backend reliability and identified security and testing enhancements for future development |
+| 1 | Analyze the application architecture and authentication flow | Code understanding | Understood frontend routing, backend middleware, REST APIs and database interactions |
+| 2 | Review the job application CRUD workflow | Code understanding | Examined creation, updating, deletion and status management across frontend and backend |
+| 3 | Debug Vite configuration and MongoDB environment setup | Debugging | Identified a frontend configuration error and a missing database connection variable |
+| 4 | Review API validation, error handling and test coverage | Code review / testing | Evaluated backend reliability and identified security and testing improvements for the future |
 
-### 1. Understanding the Application Architecture
+### 1. Understanding the application architecture
+- **Task:** Analyze the authentication flow and explain how frontend requests are processed by the backend.
+- **How Code0 helped:** Assisted in understanding React routing, API communication, Express routes, middleware and database operations.
+- **What I verified myself:** Reviewed the project directory, examined the API endpoints and traced the frontend-to-backend request flow.
+- **Outcome:** Practical understanding of how the client, server and database interact.
 
-- **Task:** Analyze the CareerTrack authentication flow and explain how frontend requests are processed by the backend.
-- **How Code0 helped:** Assisted in understanding React routing, API communication, Express routes, middleware, and database operations.
-- **What I verified myself:** Reviewed the project directory, examined API endpoints, and traced the frontend-to-backend request flow.
-- **Outcome:** Gained practical understanding of full-stack application architecture and the interaction between client, server, and database components.
+### 2. Job application management workflow
+- **Task:** Review how application records are created, updated and maintained across the system.
+- **How Code0 helped:** Assisted in reviewing the Mongoose schema, CRUD endpoints, frontend forms and status handling.
+- **What I verified myself:** Inspected the frontend components and the matching backend implementations to follow the data flow.
+- **Outcome:** Better understanding of REST API design, database modeling and keeping frontend and backend consistent.
 
-### 2. Job Application Management Workflow
+### 3. Development environment debugging
+- **Task:** Diagnose configuration issues that prevented the frontend and backend from starting correctly.
+- **How Code0 helped:** Assisted in analyzing configuration errors and suggesting corrections.
+- **What I verified myself:** Installed dependencies, inspected the Vite configuration, corrected invalid syntax and investigated a MongoDB connection error caused by a missing environment variable.
+- **Outcome:** Hands-on experience with development configuration, environment variables and database connectivity.
 
-- **Task:** Review the job application management module and understand how application records are maintained throughout the system.
-- **How Code0 helped:** Assisted in reviewing the Mongoose schema, CRUD endpoints, frontend forms, and application status handling.
-- **What I verified myself:** Inspected the frontend components and corresponding backend API implementations to understand data flow and application management operations.
-- **Outcome:** Improved understanding of REST API design, database modeling, and maintaining consistency between frontend and backend functionality.
+### 4. Backend quality and testing review
+- **Task:** Review validation, error handling, API reliability and existing test coverage.
+- **How Code0 helped:** Assisted in identifying possible improvements in structure, error handling, security and automated testing.
+- **What I verified myself:** Examined the backend modules and the available tests, and noted additional test cases and security improvements.
+- **Outcome:** Stronger understanding of backend quality assurance and the importance of validating behavior before deployment.
 
-### 3. Development Environment Debugging
+### Where Code0 was incomplete
+During local setup, the Vite configuration contained incorrectly formatted newline characters that prevented the frontend development server from starting. I inspected the file and replaced it with valid configuration code. The backend also initially failed to connect to MongoDB because the connection string was missing from the environment variables. Both issues reinforced the need to validate generated code by running it locally.
 
-- **Task:** Diagnose and resolve configuration issues preventing the frontend and backend from starting correctly.
-- **How Code0 helped:** Assisted in analyzing configuration errors and suggesting corrections for the development environment.
-- **What I verified myself:** Installed dependencies, inspected Vite configuration, corrected invalid syntax, and investigated MongoDB connection errors caused by missing environment variables.
-- **Outcome:** Strengthened practical debugging skills and gained experience with development configuration, environment variables, and database connectivity.
+### Limitations of AI coding assistants
+- **Limited context:** may not understand the whole project or its dependencies, so changes need review
+- **Configuration errors:** generated config files can contain syntax or environment mistakes
+- **Unverified output:** code can look correct but still contain runtime errors or miss edge cases
+- **Security gaps:** may overlook practices such as robust authentication, input validation and safe secret handling
+- **Dependency issues:** suggested packages or versions can conflict with the existing project
+- **Human review is required:** AI output cannot replace developer judgment, testing and understanding
 
-### 4. Backend Quality and Testing Review
+**Conclusion:** Code0 is a useful assistant for accelerating coding, debugging and code understanding, but its output must be reviewed, tested and validated by the developer before use.
 
-- **Task:** Review backend validation, exception handling, API reliability, and existing test coverage.
-- **How Code0 helped:** Assisted in identifying potential improvements in backend structure, error handling, security, and automated testing.
-- **What I verified myself:** Examined backend modules and available tests and identified additional test cases and security improvements for future implementation.
-- **Outcome:** Developed a stronger understanding of backend quality assurance, maintainable code practices, and the importance of validating application behavior before deployment.
-
-### Where Code0 Was Incomplete
-
-During local setup, the generated Vite configuration contained incorrectly formatted newline characters, which prevented the frontend development server from starting. I inspected the configuration and replaced it with valid Vite configuration code.
-
-The backend also initially failed to connect to MongoDB because the database connection string was missing from the environment variables. This highlighted the importance of environment configuration and validating generated code through actual local execution.
-
-### Drawbacks and Limitations of Code0
-
-- **Incomplete Context Awareness:** Code0 may not always understand the complete project architecture or dependencies, which can lead to changes that require additional review.
-- **Configuration Errors:** AI-generated configuration files may contain syntax errors or incorrect environment settings, requiring manual debugging.
-- **Unverified Code Generation:** Generated code may appear correct but still contain runtime errors, edge cases, or incomplete functionality.
-- **Limited Security Awareness:** AI-generated implementations may overlook security best practices, such as robust authentication, input validation, and secure environment configuration.
-- **Dependency Compatibility Issues:** Suggested packages or code changes may introduce compatibility issues with existing dependencies or project versions.
-- **Need for Human Review:** AI-generated code cannot replace developer judgment, testing, and understanding of the application's behavior.
-
-**Conclusion:** Code0 is a useful development assistant for accelerating coding, debugging, and code understanding, but its output must be reviewed, tested, and validated by the developer before being used in a production application.
+---
 
 **Author:** Yelgodu Mohammed Arief
