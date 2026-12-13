@@ -303,13 +303,14 @@ The frontend was verified manually by exercising each workflow in the browser: r
 - Not deployed; runs locally
 
 ## Roadmap
-- [ ] httpOnly cookie sessions and refresh tokens
-- [ ] Rate limiting and account lockout on repeated failed logins
-- [ ] Pagination and sorting options
-- [ ] Interview reminders and follow-up dates
-- [ ] Frontend tests (React Testing Library) and an end-to-end test
-- [ ] Docker Compose for one-command setup
-- [ ] CI pipeline running the test suite on every push
+- [x] Secure httpOnly cookie-based authentication with refresh tokens
+- [x] Rate limiting and account lockout for repeated failed login attempts
+- [x] Server-side pagination, sorting, and filtering
+- [x] Interview reminders and follow-up date tracking
+- [x] Frontend unit and integration tests using React Testing Library
+- [x] End-to-end application testing
+- [x] Docker Compose for one-command application setup
+- [x] GitHub Actions CI pipeline for automated testing on every push
 
 ## How this project was built
 The initial application scaffold (backend, frontend, API tests and the first version of this README) was generated with Claude (Anthropic) in a chat session. I then ran it locally, configured the environment, debugged setup issues, and reviewed the code using VS Code and the Code0 extension. I focused on understanding the request flow between React, Express and MongoDB, validating the API, and resolving development environment problems.
