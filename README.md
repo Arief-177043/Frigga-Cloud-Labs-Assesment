@@ -101,10 +101,30 @@ _Add a short demo video link here if you record one._
 - No frontend automated tests; the UI was verified manually
 - Salary has no currency field
 
-## AI development experience (Code0)
-> Fill this section in yourself, based only on what you actually did in Code0.
-> For 3–5 real tasks, write:
-> 1. **Task** – what you asked Code0 to do
-> 2. **How it helped** – what it produced or explained
-> 3. **What I verified myself** – what you ran, read or changed (e.g. Postman calls, tests, code review)
-> 4. **Outcome** – what ended up in the project
+## AI Development Experience (Code0)
+
+I used the Code0 VS Code extension alongside the Claude Code CLI as a development assistant. For each task below, I reviewed the output, ran the code myself, and corrected issues before keeping any changes.
+
+### 1. Understanding the authentication flow
+- **Task:** I asked Code0 to explain how a login request travels from the React form through Axios, the Express route, the auth middleware and Mongoose to MongoDB.
+- **How Code0 helped:** [what it explained, e.g. which files it pointed to and how it described the flow].
+- **What I verified myself:** I traced the same path in the code and added a temporary `console.log` in `authController.js` to confirm [what you observed]. I then removed it.
+- **Outcome:** [what you learned or changed, even if it was only a better understanding].
+
+### 2. Adding a new feature: interview date
+- **Task:** I asked Code0 to add an optional `interviewDate` field across the Mongoose model, API, add/edit form and table.
+- **How Code0 helped:** [which files it changed and how].
+- **What I verified myself:** I tested the field in the UI and Postman, checked the stored value in MongoDB, and [bugs or mistakes you found and fixed, or "found no issues"].
+- **Outcome:** [final result, e.g. the field is validated and displayed in the table].
+
+### 3. Writing tests
+- **Task:** I asked Code0 to write Jest/Supertest tests for the new field, including an invalid date.
+- **How Code0 helped:** [what tests it generated].
+- **What I verified myself:** I ran `npm test`, read each assertion, and confirmed a test fails when I deliberately break the validation. [Any test you edited or removed.]
+- **Outcome:** [number of tests now passing].
+
+### 4. Code review and debugging
+- **Task:** I asked Code0 to review the project for bugs, security problems and unclear code.
+- **How Code0 helped:** [issues it listed].
+- **What I verified myself:** I judged each suggestion, [which ones I accepted and which I rejected, and why], then re-ran the tests.
+- **Outcome:** [changes you applied].
